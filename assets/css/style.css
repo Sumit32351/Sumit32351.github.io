@@ -1,3 +1,7 @@
+/* Web fonts: Inter (body/UI) + Space Grotesk (display/headings).
+   One import here so every page — including project books — picks them up. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
 /* =========================================================================
    Sumit — personal site stylesheet
    Single shared stylesheet. Colors are CSS custom properties so the whole
@@ -26,7 +30,8 @@
   --radius-sm:     9px;
   --maxw:          1080px;
   --nav-h:         62px;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -60,15 +65,17 @@ body {
   font-family: var(--font);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.65;
+  line-height: 1.7;
+  font-size: 1.02rem;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   transition: background .25s ease, color .25s ease;
 }
 
-h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; margin: 0 0 .5em; }
-h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.02em; }
-h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.01em; }
-h3 { font-size: 1.2rem; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; font-weight: 700; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.4rem); letter-spacing: -.03em; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.15rem); letter-spacing: -.02em; }
+h3 { font-size: 1.25rem; letter-spacing: -.01em; }
 p  { margin: 0 0 1rem; }
 
 a { color: var(--accent); text-decoration: none; }
@@ -82,7 +89,7 @@ img { max-width: 100%; display: block; }
 .container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 1.25rem; }
 .section  { padding-block: 4rem; }
 .section-soft { background: var(--bg-soft); }
-.eyebrow { color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .5rem; }
+.eyebrow { font-family: var(--mono); color: var(--accent); font-weight: 600; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .6rem; }
 .lead { font-size: 1.15rem; color: var(--text-soft); max-width: 60ch; }
 .muted { color: var(--text-soft); }
 .center { text-align: center; }
@@ -109,7 +116,7 @@ img { max-width: 100%; display: block; }
   border-bottom: 1px solid var(--border);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; }
-.brand { font-weight: 800; font-size: 1.05rem; color: var(--text); letter-spacing: -.02em; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--text); letter-spacing: -.02em; }
 .brand:hover { text-decoration: none; color: var(--accent); }
 .brand .dot { color: var(--accent); }
 
@@ -290,7 +297,7 @@ mark.ph { background: transparent; color: var(--text-faint); font-style: italic;
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--border);
 }
-.book-topbar .book-title { font-weight: 700; font-size: .98rem; color: var(--text); }
+.book-topbar .book-title { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; color: var(--text); }
 .book-topbar .book-title:hover { color: var(--accent); text-decoration: none; }
 .book-topbar .topbar-left { display: flex; align-items: center; gap: .6rem; min-width: 0; }
 .book-topbar .book-title span { color: var(--text-faint); font-weight: 500; }
@@ -308,7 +315,7 @@ mark.ph { background: transparent; color: var(--text-faint); font-style: italic;
   border-right: 1px solid var(--border);
   padding: 1.5rem 1rem 2rem; background: var(--bg-soft);
 }
-.book-sidebar .toc-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint); font-weight: 700; margin: 0 .5rem 1rem; }
+.book-sidebar .toc-title { font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; color: var(--text-faint); font-weight: 600; margin: 0 .5rem 1rem; }
 
 #book-nav ol { list-style: none; margin: 0; padding: 0; }
 #book-nav li { margin: 0; }
@@ -338,7 +345,7 @@ mark.ph { background: transparent; color: var(--text-faint); font-style: italic;
   color: var(--text); transition: border-color .18s ease, background .18s ease;
 }
 .book-nav-buttons a:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); text-decoration: none; }
-.book-nav-buttons .dir { font-size: .75rem; color: var(--text-faint); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.book-nav-buttons .dir { font-family: var(--mono); font-size: .72rem; color: var(--text-faint); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
 .book-nav-buttons .ttl { font-weight: 600; color: var(--accent); }
 .book-nav-buttons .next { margin-left: auto; text-align: right; }
 
