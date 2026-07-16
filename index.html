@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sumit Chadgal — Home</title>
+  <meta name="description" content="Personal site of Sumit Chadgal — projects, a curated knowledge hub of resources and concepts, and a resume.">
+  <meta name="author" content="Sumit Chadgal">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sumit Chadgal — Home">
+  <meta property="og:description" content="Projects, a curated knowledge hub, and a resume.">
+  <meta property="og:url" content="https://Sumit32351.github.io/">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Set theme before paint to avoid flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ============ HEADER (shared — keep identical across pages) ============ -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Sumit<span class="dot">.</span></a>
+
+      <button class="icon-btn nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li class="nav-actions">
+          <button class="icon-btn theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Welcome</p>
+      <h1>Hi, I'm Sumit Chadgal.</h1>
+      <p class="lead">
+        <mark class="ph">I'm a [your role — e.g. software engineer / researcher] who likes building
+        useful things and writing down what I learn.</mark> This site is part portfolio, part
+        knowledge hub — a place for my projects and a growing library of resources and concepts.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="resources.html">Explore resources</a>
+        <a class="btn btn-ghost" href="projects.html">See projects</a>
+        <a class="btn btn-ghost" href="resume.html">View resume</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT'S HERE ============ -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="grid grid-3">
+        <a class="card" href="resources.html">
+          <div class="card-thumb">📚</div>
+          <h3>Knowledge Hub</h3>
+          <p>Curated resources, notes, and concepts across the topics I'm exploring — organized so
+             they're easy to come back to.</p>
+          <span class="card-foot"><span class="tag">Learn more →</span></span>
+        </a>
+        <a class="card" href="projects.html">
+          <div class="card-thumb">🛠️</div>
+          <h3>Projects</h3>
+          <p>Things I've built — with write-ups, live demos, and source code where available.</p>
+          <span class="card-foot"><span class="tag">Browse →</span></span>
+        </a>
+        <a class="card" href="resume.html">
+          <div class="card-thumb">📄</div>
+          <h3>Resume</h3>
+          <p>My experience, skills, and education — with a downloadable PDF version.</p>
+          <span class="card-foot"><span class="tag">Open →</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER (shared — keep identical across pages) ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">Sumit<span class="dot">.</span></a>
+        <p class="footer-note">© <span id="year">2026</span> Sumit Chadgal. Built with plain HTML, CSS &amp; JS.</p>
+      </div>
+      <ul class="social">
+        <li><a href="mailto:sumitchadgalofficial@gmail.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></li>
+        <li><a href="https://github.com/Sumit32351" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.7 1 .7 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0zM3.5 8.5h3v12h-3v-12zm5 0h2.9v1.6h.04c.4-.75 1.4-1.6 2.9-1.6 3.1 0 3.66 2 3.66 4.7v7.3h-3v-6.5c0-1.5 0-3.5-2.1-3.5s-2.4 1.6-2.4 3.4v6.6h-3v-12z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
