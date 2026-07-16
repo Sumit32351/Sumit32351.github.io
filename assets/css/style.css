@@ -13,10 +13,20 @@
   --text:          #1c2024;
   --text-soft:     #5a626b;
   --text-faint:    #8a929b;
-  --accent:        #3b6ef6;
-  --accent-hover:  #2c58d0;
-  --accent-soft:   #eaf0ff;
+  --accent:        #6c4cf0;   /* violet */
+  --accent-hover:  #5a3ad6;
+  --accent-soft:   #efeaff;
+  --accent-2:      #ec4899;   /* pink   */
+  --accent-3:      #06b6d4;   /* cyan   */
+  --accent-4:      #f59e0b;   /* amber  */
+  --accent-5:      #22c55e;   /* green  */
+  --grad-hero:     radial-gradient(60% 120% at 15% 0%, rgba(108,76,240,.16), transparent 60%),
+                   radial-gradient(50% 100% at 100% 10%, rgba(236,72,153,.14), transparent 55%),
+                   radial-gradient(60% 120% at 60% 100%, rgba(6,182,212,.12), transparent 60%);
+  --grad-brand:    linear-gradient(120deg, #6c4cf0, #ec4899 55%, #f59e0b);
+  --grad-btn:      linear-gradient(120deg, #6c4cf0, #8b5cf6 50%, #ec4899);
   --shadow:        0 1px 2px rgba(20, 25, 35, .06), 0 6px 20px rgba(20, 25, 35, .06);
+  --shadow-color:  108, 76, 240;
   --radius:        14px;
   --radius-sm:     9px;
   --maxw:          1080px;
@@ -34,10 +44,20 @@
   --text:          #eef1f5;
   --text-soft:     #a8b0ba;
   --text-faint:    #6d7681;
-  --accent:        #5b86f8;
-  --accent-hover:  #7ea0fb;
-  --accent-soft:   #1a2338;
+  --accent:        #977bff;   /* violet */
+  --accent-hover:  #b3a1ff;
+  --accent-soft:   #241d3d;
+  --accent-2:      #f472b6;   /* pink   */
+  --accent-3:      #22d3ee;   /* cyan   */
+  --accent-4:      #fbbf24;   /* amber  */
+  --accent-5:      #4ade80;   /* green  */
+  --grad-hero:     radial-gradient(60% 120% at 15% 0%, rgba(151,123,255,.20), transparent 60%),
+                   radial-gradient(50% 100% at 100% 10%, rgba(244,114,182,.16), transparent 55%),
+                   radial-gradient(60% 120% at 60% 100%, rgba(34,211,238,.14), transparent 60%);
+  --grad-brand:    linear-gradient(120deg, #977bff, #f472b6 55%, #fbbf24);
+  --grad-btn:      linear-gradient(120deg, #7c5cff, #a855f7 50%, #ec4899);
   --shadow:        0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+  --shadow-color:  151, 123, 255;
 }
 
 /* ---- Reset-ish / base ---- */
@@ -85,8 +105,8 @@ img { max-width: 100%; display: block; }
   border: 1px solid transparent; transition: all .18s ease;
 }
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-hover); color: #fff; }
+.btn-primary { background: var(--grad-btn); background-size: 140% 140%; color: #fff; box-shadow: 0 6px 18px rgba(var(--shadow-color), .35); }
+.btn-primary:hover { background-position: 100% 0; color: #fff; box-shadow: 0 8px 22px rgba(var(--shadow-color), .45); }
 .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -131,10 +151,16 @@ img { max-width: 100%; display: block; }
 .nav-toggle { display: none; }
 
 /* ---- Hero ---- */
-.hero { padding-block: clamp(3rem, 9vw, 6rem); }
+.hero { position: relative; padding-block: clamp(3rem, 9vw, 6rem); background: var(--grad-hero); }
 .hero h1 { margin-bottom: .4rem; }
 .hero .lead { margin-bottom: 1.75rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* gradient text utility (usable in any heading) */
+.grad {
+  background: var(--grad-brand); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
 
 /* ---- Card grids ---- */
 .grid { display: grid; gap: 1.25rem; }
@@ -142,30 +168,49 @@ img { max-width: 100%; display: block; }
 .grid-3 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 
 .card {
+  position: relative; overflow: hidden;
   background: var(--bg-card); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 1.4rem;
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
   display: flex; flex-direction: column;
+  --c: var(--accent);
+}
+/* colored accent bar along the top of each card */
+.card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: var(--c); opacity: .9;
 }
 a.card { color: inherit; }
 a.card:hover { text-decoration: none; }
-.card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow); }
+.card:hover { transform: translateY(-4px); border-color: var(--c);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--c) 28%, transparent); }
 .card h3 { margin-bottom: .35rem; }
 .card p { color: var(--text-soft); font-size: .95rem; margin-bottom: 1rem; }
 .card .card-foot { margin-top: auto; }
 
+/* cycle each card through the palette */
+.grid .card:nth-child(5n+1) { --c: var(--accent);   }
+.grid .card:nth-child(5n+2) { --c: var(--accent-2); }
+.grid .card:nth-child(5n+3) { --c: var(--accent-3); }
+.grid .card:nth-child(5n+4) { --c: var(--accent-4); }
+.grid .card:nth-child(5n+5) { --c: var(--accent-5); }
+
 .card-thumb {
   height: 150px; border-radius: var(--radius-sm); margin-bottom: 1rem;
-  background: linear-gradient(135deg, var(--accent-soft), var(--bg-soft));
+  background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 45%, #000 0%));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 90%, #fff), var(--c));
   display: flex; align-items: center; justify-content: center;
-  color: var(--accent); font-weight: 700; font-size: 1.5rem;
+  color: #fff; font-weight: 800; font-size: 1.6rem;
+  text-shadow: 0 1px 6px rgba(0,0,0,.25);
 }
 
-/* tags / chips */
+/* tags / chips — tinted with the card's color */
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tag {
-  font-size: .78rem; font-weight: 600; color: var(--accent);
-  background: var(--accent-soft); padding: .2rem .6rem; border-radius: 999px;
+  font-size: .78rem; font-weight: 600;
+  color: var(--c, var(--accent));
+  background: color-mix(in srgb, var(--c, var(--accent)) 14%, transparent);
+  padding: .2rem .6rem; border-radius: 999px;
 }
 
 /* topic section heading row */
@@ -178,9 +223,14 @@ a.card:hover { text-decoration: none; }
 .timeline-item { position: relative; padding-bottom: 1.75rem; }
 .timeline-item::before {
   content: ""; position: absolute; left: calc(-1.5rem - 6px); top: .4rem;
-  width: 11px; height: 11px; border-radius: 50%;
-  background: var(--accent); border: 2px solid var(--bg);
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--dot, var(--accent)); border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--accent)) 22%, transparent);
 }
+.timeline-item:nth-child(4n+1) { --dot: var(--accent);   }
+.timeline-item:nth-child(4n+2) { --dot: var(--accent-2); }
+.timeline-item:nth-child(4n+3) { --dot: var(--accent-3); }
+.timeline-item:nth-child(4n+4) { --dot: var(--accent-4); }
 .timeline-item .when { color: var(--text-faint); font-size: .85rem; font-weight: 600; }
 .timeline-item h3 { margin: .15rem 0 .1rem; }
 .timeline-item .where { color: var(--accent); font-weight: 600; font-size: .95rem; }
@@ -230,6 +280,8 @@ mark.ph { background: transparent; color: var(--text-faint); font-style: italic;
 @media print {
   .site-header, .site-footer, .no-print { display: none !important; }
   body { background: #fff; color: #000; }
+  /* keep gradient text visible on paper */
+  .grad { -webkit-text-fill-color: #000 !important; color: #000 !important; background: none !important; }
   .section { padding-block: 0; }
   a { color: #000; text-decoration: none; }
 }
