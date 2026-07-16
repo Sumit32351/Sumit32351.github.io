@@ -1,8 +1,9 @@
 # Sumit Chadgal — Personal Website
 
-A fast, dependency-free personal site: part **knowledge hub** (resources & concepts organized by
-topic) and part **portfolio/CV** (projects and resume). Built with plain HTML, CSS, and JS — no
-build step — and deployed on GitHub Pages.
+A fast, dependency-free personal site: a **portfolio/CV** where each project comes with its own
+in-depth **knowledge book** (an mdBook-style documentation section covering the design, concepts,
+and lessons behind it). Built with plain HTML, CSS, and JS — no build step — and deployed on
+GitHub Pages.
 
 **Live site:** https://Sumit32351.github.io
 
@@ -10,40 +11,50 @@ build step — and deployed on GitHub Pages.
 
 ```
 index.html          Home / landing
-resources.html      Topic hub — cards grouped by topic, linking to articles
-projects.html       Portfolio grid
+projects.html       Portfolio grid — each project links to its knowledge book
 resume.html         Experience, skills, education + PDF download
-articles/
-  _template.html    Copy this to create a new article
-  example-topic.html  Sample article
 404.html            Custom not-found page
+projects/
+  example-project/  A project's knowledge book (mdBook-style)
+    toc.js          Chapter list (drives the sidebar + prev/next order)
+    index.html      Introduction
+    design.html     Design chapter
+    design-data.html, design-tradeoffs.html   sub-sections
+    learnings.html  What I learned
 assets/
   css/style.css     All styling + light/dark theming (CSS variables)
-  js/main.js        Theme toggle + mobile nav
+  js/main.js        Theme toggle + mobile nav (main site pages)
+  js/book.js        Renders a book's sidebar, active page, prev/next, arrow-key nav
   img/              Images and favicon.svg
   resume.pdf        (add your own) downloadable CV
 ```
 
 ## Editing content
 
-Everything marked with *italic grey placeholder text* (an `<mark class="ph">` in the HTML) is meant
-to be replaced with your real content. Search the project for `class="ph"` to find them all. Key
-things to fill in:
+Everything marked with *italic grey placeholder text* (`<mark class="ph">` in the HTML) is meant to
+be replaced with your real content. Search the project for `class="ph"` to find them all. Key things
+to fill in:
 
 - **Bio / role** — `index.html` hero and `resume.html` summary.
-- **Social links** — the footer on every page (email, GitHub, LinkedIn). Update the `href`s; they
-  currently point at placeholders (`github.com/Sumit32351`, an empty LinkedIn URL).
-- **Projects** — `projects.html` cards (name, description, tags, demo/source links).
+- **Social links** — the footer (email, GitHub, LinkedIn). Update the `href`s; they currently point
+  at placeholders (`github.com/Sumit32351`, an empty LinkedIn URL).
+- **Projects** — `projects.html` cards, and each project's book under `projects/<slug>/`.
 - **Resume** — `resume.html`, and drop a `resume.pdf` into `assets/` for the download button.
 
-## Adding a resource article
+## Adding a project (with its knowledge book)
 
-1. Copy `articles/_template.html` to `articles/your-slug.html`.
-2. Fill in the `<title>`, description, headline, date, and body.
-3. Add a card on `resources.html` linking to your new file.
+1. Copy the `projects/example-project/` folder to `projects/your-slug/`.
+2. Edit `toc.js` — set the `title` and list your chapters. Order = reading order; `children`
+   become indented sub-sections in the sidebar.
+3. Create/rename the chapter `.html` files to match the `href`s in `toc.js`. The sidebar and the
+   Previous/Next buttons are generated automatically by `book.js` — you don't hand-maintain them.
+4. On `projects.html`, point that project's card at `projects/your-slug/index.html`.
 
-The header and footer are copy-pasted into each page (there's no templating without a build step),
-so if you change the nav or footer, update it across all pages to keep them consistent.
+Inside a book you can navigate with the sidebar, the Prev/Next buttons, or the ← → arrow keys.
+
+The main-site header/footer are copy-pasted into each top-level page (no templating without a build
+step), so if you change the nav or footer, update it across `index.html`, `projects.html`, and
+`resume.html` to keep them consistent.
 
 ## Run locally
 
