@@ -273,6 +273,91 @@ mark.ph { background: transparent; color: var(--text-faint); font-style: italic;
   a { color: #000; text-decoration: none; }
 }
 
+/* =========================================================================
+   Project "book" — mdBook-style documentation layout (sidebar + reading pane)
+   Used by pages under /projects/<slug>/. Sidebar TOC is rendered by book.js
+   from a per-book toc.js, so each page's markup stays light.
+   ========================================================================= */
+
+.book-body { }  /* marker class on <body> for book pages */
+
+/* Slim top bar for book pages */
+.book-topbar {
+  position: sticky; top: 0; z-index: 60; height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding-inline: 1rem;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.book-topbar .book-title { font-weight: 700; font-size: .98rem; color: var(--text); }
+.book-topbar .book-title:hover { color: var(--accent); text-decoration: none; }
+.book-topbar .topbar-left { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.book-topbar .book-title span { color: var(--text-faint); font-weight: 500; }
+
+/* Layout: sidebar + content */
+.book {
+  display: grid; grid-template-columns: 300px minmax(0, 1fr);
+  max-width: 1240px; margin-inline: auto;
+}
+
+/* Sidebar */
+.book-sidebar {
+  position: sticky; top: var(--nav-h); align-self: start;
+  height: calc(100vh - var(--nav-h)); overflow-y: auto;
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 1rem 2rem; background: var(--bg-soft);
+}
+.book-sidebar .toc-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint); font-weight: 700; margin: 0 .5rem 1rem; }
+
+#book-nav ol { list-style: none; margin: 0; padding: 0; }
+#book-nav li { margin: 0; }
+#book-nav a {
+  display: block; padding: .4rem .6rem; border-radius: 7px;
+  color: var(--text-soft); font-size: .92rem; line-height: 1.4;
+  border-left: 2px solid transparent;
+}
+#book-nav a:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text); text-decoration: none; }
+#book-nav a.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border-left-color: var(--accent); font-weight: 600; }
+/* chapter (top-level) vs sub-section indentation */
+#book-nav .chapter-label { padding: .5rem .6rem .25rem; font-size: .8rem; font-weight: 700; color: var(--text); letter-spacing: .01em; }
+#book-nav .subsection a { padding-left: 1.5rem; font-size: .88rem; }
+#book-nav .part-count { color: var(--text-faint); font-weight: 600; font-size: .8rem; margin-right: .4rem; }
+
+/* Reading pane */
+.book-content { padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem); min-width: 0; }
+.book-content .prose { max-width: 74ch; margin-inline: auto; }
+.book-content .prose > h1:first-child { margin-top: 0; }
+.book-meta { color: var(--text-faint); font-size: .9rem; margin: -.3rem 0 1.75rem; }
+
+/* Prev / next nav */
+.book-nav-buttons { display: flex; gap: 1rem; justify-content: space-between; margin: 3rem auto 0; max-width: 74ch; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+.book-nav-buttons a {
+  display: flex; flex-direction: column; gap: .15rem; max-width: 48%;
+  padding: .7rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  color: var(--text); transition: border-color .18s ease, background .18s ease;
+}
+.book-nav-buttons a:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); text-decoration: none; }
+.book-nav-buttons .dir { font-size: .75rem; color: var(--text-faint); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.book-nav-buttons .ttl { font-weight: 600; color: var(--accent); }
+.book-nav-buttons .next { margin-left: auto; text-align: right; }
+
+/* Mobile sidebar toggle (hidden on desktop) */
+.sidebar-toggle { display: none; }
+
+@media (max-width: 900px) {
+  .book { grid-template-columns: 1fr; }
+  .sidebar-toggle { display: inline-flex; }
+  .book-sidebar {
+    position: fixed; top: var(--nav-h); left: 0; bottom: 0; width: min(320px, 82vw);
+    height: auto; z-index: 55; transform: translateX(-100%);
+    transition: transform .2s ease; box-shadow: var(--shadow);
+  }
+  .book-sidebar.open { transform: translateX(0); }
+  .book-backdrop { position: fixed; inset: var(--nav-h) 0 0 0; background: rgba(0,0,0,.4); z-index: 54; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .book-backdrop.show { opacity: 1; pointer-events: auto; }
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
