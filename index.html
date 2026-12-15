@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,15 +14,6 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("theme");
-        if (!t) t = "light";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
 
@@ -34,7 +25,6 @@
         <li><a href="index.html" class="active" aria-current="page">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="resume.html">Resume</a></li>
-        <li><button class="text-btn theme-toggle" aria-label="Toggle dark mode"><span class="to-dark">Dark</span><span class="to-light">Light</span></button></li>
       </ul>
     </div>
   </header>

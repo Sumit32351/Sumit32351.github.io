@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,15 +14,6 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("theme");
-        if (!t) t = "light";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
 
@@ -34,7 +25,6 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
         <li><a href="resume.html">Resume</a></li>
-        <li><button class="text-btn theme-toggle" aria-label="Toggle dark mode"><span class="to-dark">Dark</span><span class="to-light">Light</span></button></li>
       </ul>
     </div>
   </header>
@@ -67,8 +57,8 @@
 
       <article class="project">
         <h2>Public Twitter Feed Viewer</h2>
-        <p>A Chrome extension for reading X feeds in <strong>read-only</strong> mode. Likes, tweets,
-          follows and DMs are all switched off.</p>
+        <p>A Chrome extension for reading X feeds in <strong>read-only</strong> mode. It blocks
+          likes, tweets, follows and DMs by intercepting requests and changing the page.</p>
         <ul class="tags"><li>JavaScript</li><li>Chrome extension</li></ul>
       </article>
 

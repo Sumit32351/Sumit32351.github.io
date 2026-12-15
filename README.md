@@ -22,8 +22,8 @@ projects/
     design-data.html, design-tradeoffs.html   sub-sections
     learnings.html  What I learned
 assets/
-  css/style.css     All styling + light/dark theming (CSS variables)
-  js/main.js        Theme toggle + footer year (all pages)
+  css/style.css     All styling (colors are CSS variables)
+  js/main.js        Footer year (all pages)
   js/book.js        Renders a book's sidebar, active page, prev/next, arrow-key nav
   img/              Images and favicon.svg
   resume.pdf        Downloadable one-page CV

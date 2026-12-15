@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,15 +14,6 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("theme");
-        if (!t) t = "light";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
 
@@ -34,7 +25,6 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="resume.html" class="active" aria-current="page">Resume</a></li>
-        <li><button class="text-btn theme-toggle" aria-label="Toggle dark mode"><span class="to-dark">Dark</span><span class="to-light">Light</span></button></li>
       </ul>
     </div>
   </header>
@@ -70,10 +60,10 @@
         <h3>Software Engineering Intern</h3>
         <p class="muted">Sprinklr India Pvt. Ltd.</p>
         <ul>
-          <li>Designed AutoMCP, which helps AI agents trace failures in user sessions. Its causal graph engine compiles session events into traversable dependency trees in under 5 ms.</li>
-          <li>Built a Chrome extension that captures DOM mutations and network traffic and ties each async API call to the user action that triggered it.</li>
-          <li>Developed two MCP servers that let AI agents trace failure paths, pinpoint culprit endpoints and replay requests safely with credential isolation.</li>
-          <li>Cut LLM prompt size by 41% via semantic event deduplication, with no loss of diagnostic detail.</li>
+          <li>Designed <strong>AutoMCP</strong>, which helps AI agents trace failures in user sessions. Its <strong>causal graph engine</strong> compiles session events into traversable dependency trees in <strong>under 5 ms</strong>.</li>
+          <li>Built a <strong>Chrome extension</strong> that captures DOM mutations and network traffic and ties each async API call to the user action that triggered it.</li>
+          <li>Developed two <strong>MCP servers</strong> that let AI agents trace failure paths, pinpoint culprit endpoints and replay requests safely with credential isolation.</li>
+          <li>Cut LLM prompt size by <strong>41%</strong> via <strong>semantic event deduplication</strong>, with no loss of diagnostic detail.</li>
         </ul>
       </div>
     </div>
@@ -85,8 +75,9 @@
         <h3><a href="https://github.com/Sumit32351/Chess-Engine">Chess Engine</a></h3>
         <p class="muted">C++20, CMake</p>
         <ul>
-          <li>Multi-threaded engine written from scratch, using bitboards, position hashing and parallel alpha-beta search.</li>
-          <li>Measured about 1930 Elo over 600 single-threaded games against limited-strength Stockfish.</li>
+          <li>Multi-threaded engine written from scratch, using <strong>bitboards</strong>, <strong>position hashing</strong> and parallel <strong>alpha-beta search</strong>.</li>
+          <li>Wrote an <strong>allocation-free move generator</strong>, verified against published move counts on six positions.</li>
+          <li>Measured about <strong>1930 Elo</strong> over 600 single-threaded games against limited-strength Stockfish.</li>
         </ul>
       </div>
     </div>
@@ -96,9 +87,9 @@
         <h3>C to MIPS32 Compiler</h3>
         <p class="muted">C++17, Flex, Bison, MIPS32 · GDSC, IIT Roorkee</p>
         <ul>
-          <li>Compiles C, plus C++ features such as classes and virtual functions, to MIPS32 assembly.</li>
-          <li>Applies machine-independent optimizations such as constant folding, common-subexpression elimination, dead-code elimination and loop unrolling.</li>
-          <li>Compiled programs give the same output as a native C compiler across 140+ tests.</li>
+          <li>Compiles C, plus C++ features such as classes and virtual functions, to <strong>MIPS32 assembly</strong>.</li>
+          <li>Applies <strong>machine-independent optimizations</strong> such as constant folding, common-subexpression elimination, dead-code elimination and loop unrolling.</li>
+          <li>Compiled programs give the same output as a native C compiler across <strong>140+ tests</strong>.</li>
         </ul>
       </div>
     </div>
@@ -108,7 +99,8 @@
         <h3>Public Twitter Feed Viewer</h3>
         <p class="muted">Chrome extension, JavaScript · GDSC, IIT Roorkee</p>
         <ul>
-          <li>Shows X feeds in read-only mode, with likes, tweets, follows and DMs disabled.</li>
+          <li>Opens X feeds in <strong>read-only</strong> mode through <strong>session token injection</strong>.</li>
+          <li>Blocks likes, tweets, follows and DMs using <strong>request interception</strong> and <strong>DOM manipulation</strong>.</li>
         </ul>
       </div>
     </div>

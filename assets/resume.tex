@@ -6,8 +6,8 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \titleformat{\section}{\large\bfseries}{}{0pt}{}[{\vspace{-7pt}\rule{\linewidth}{0.4pt}}]
-\titlespacing*{\section}{0pt}{8pt}{1pt}
-\setlist[itemize]{leftmargin=1.3em,itemsep=0pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\titlespacing*{\section}{0pt}{10pt}{2pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=1.5pt,topsep=3pt,parsep=0pt,partopsep=0pt}
 \newcommand{\entry}[3]{\textbf{#1} $|$ #2 \hfill #3\par}
 % \icon{Name}{symbol}: shows the symbol, but reads as "Name:" when text is copied or scanned
 \newcommand{\icon}[2]{\BeginAccSupp{method=plain,ActualText=#1:}#2\EndAccSupp{}}
@@ -38,31 +38,31 @@ Final-year Computer Science and Engineering undergraduate at IIT Roorkee, gradua
 \section{Work Experience}
 \entry{Sprinklr India Pvt. Ltd.}{Software Engineering Intern}{05/2026 -- 07/2026}
 \begin{itemize}
-\item Designed AutoMCP, which helps AI agents trace failures in user sessions. Its causal graph engine compiles session events into traversable dependency trees in under 5\,ms.
-\item Built a Chrome extension that captures DOM mutations and network traffic and ties each async API call to the user action that triggered it.
-\item Developed two MCP servers that let AI agents trace failure paths, pinpoint culprit endpoints and replay requests safely with credential isolation.
-\item Cut LLM prompt size by 41\% via semantic event deduplication, with no loss of diagnostic detail.
+\item Designed \textbf{AutoMCP}, which helps AI agents trace failures in user sessions. Its \textbf{causal graph engine} compiles session events into traversable dependency trees in \textbf{under 5\,ms}.
+\item Built a \textbf{Chrome extension} that captures DOM mutations and network traffic and ties each async API call to the user action that triggered it.
+\item Developed two \textbf{MCP servers} that let AI agents trace failure paths, pinpoint culprit endpoints and replay requests safely with credential isolation.
+\item Cut LLM prompt size by \textbf{41\%} via \textbf{semantic event deduplication}, with no loss of diagnostic detail.
 \end{itemize}
 
 \section{Projects}
 \entry{Chess Engine}{C++20, CMake $|$ \href{https://github.com/Sumit32351/Chess-Engine}{GitHub}}{06/2026 -- Present}
 \begin{itemize}
-\item Built a multi-threaded chess engine from scratch; measured about 1930 Elo over 600 timed, single-threaded games against Stockfish's limited-strength setting.
-\item Built an allocation-free move generator using bitboards and position hashing, verified against published move counts on six positions.
-\item Implemented alpha-beta search with iterative deepening, caching of evaluated positions and parallel search across threads.
+\item Built a multi-threaded engine from scratch, using \textbf{bitboards}, \textbf{position hashing} and parallel \textbf{alpha-beta search}.
+\item Wrote an \textbf{allocation-free move generator}, verified against published move counts on six positions.
+\item Measured about \textbf{1930 Elo} over 600 single-threaded games against limited-strength Stockfish.
 \end{itemize}
-\vspace{2pt}
+\vspace{3pt}
 \entry{C to MIPS32 Compiler (GDSC, IIT Roorkee)}{C++17, Flex, Bison, MIPS32}{08/2025 -- 11/2025}
 \begin{itemize}
-\item Built an end-to-end compiler from C to MIPS32 assembly: lexer, parser, semantic analyzer, three-address IR and code generator, with programs running on the SPIM simulator.
-\item Supported C plus C++ features: classes, inheritance, virtual functions, operator overloading and references.
-\item Implemented scoped symbol tables, type checking with line-numbered errors, and machine-independent optimizations: constant folding, common-subexpression elimination, dead-code elimination and loop unrolling.
-\item Implemented printf/scanf, file I/O and malloc in C, compiled by the compiler itself so programs need no external library; output matches a native C compiler across 140+ tests.
+\item Built the \textbf{lexer, parser, semantic analyzer, three-address IR} and \textbf{code generator} for C, plus C++ features such as classes and virtual functions.
+\item Applied \textbf{machine-independent optimizations} such as constant folding, common-subexpression elimination, dead-code elimination and loop unrolling.
+\item Compiled programs give the same output as a native C compiler across \textbf{140+ tests}.
 \end{itemize}
-\vspace{2pt}
+\vspace{3pt}
 \entry{Public Twitter Feed Viewer (GDSC, IIT Roorkee)}{Chrome Extension, JavaScript}{06/2025 -- 07/2025}
 \begin{itemize}
-\item Built a read-only X feed viewer using session token injection, with all interaction endpoints (likes, tweets, follows, DMs) disabled via interception and DOM manipulation.
+\item Built a Chrome extension that opens X feeds in \textbf{read-only} mode through \textbf{session token injection}.
+\item Blocked likes, tweets, follows and DMs using \textbf{request interception} and \textbf{DOM manipulation}.
 \end{itemize}
 
 \section{Publication}

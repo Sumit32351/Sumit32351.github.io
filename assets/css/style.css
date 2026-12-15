@@ -1,7 +1,7 @@
 /* =========================================================================
    Sumit — personal site stylesheet
    Navy top area, one yellow accent, system fonts, no motion.
-   Colors are CSS variables; dark mode via [data-theme="dark"] on <html>.
+   Colors are CSS variables.
    ========================================================================= */
 
 :root {
@@ -23,16 +23,6 @@
   --bar-h:     68px;
   --font: "Avenir Next", Avenir, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg:      #1d2636;
-  --bg-soft: #293549;
-  --border:  #3d4a60;
-  --text:    #e6eaf1;
-  --muted:   #b4bfcf;
-  --link:    #9dbdf7;
 }
 
 /* ---- Base ---- */
@@ -86,11 +76,6 @@ mark.ph { background: none; color: inherit; font-style: italic; }
 
 .text-btn { font: inherit; color: inherit; background: none; border: 0; padding: .3rem 0; cursor: pointer; }
 .text-btn:hover { text-decoration: underline; text-underline-offset: .2em; }
-.theme-toggle { color: var(--on-navy-2); }
-/* The toggle names the theme it switches to */
-.theme-toggle .to-light { display: none; }
-:root[data-theme="dark"] .theme-toggle .to-light { display: inline; }
-:root[data-theme="dark"] .theme-toggle .to-dark  { display: none; }
 
 /* ---- Navy intro area under the bar ---- */
 .page-head { background: var(--navy); color: var(--on-navy); padding-block: 1.75rem 2.5rem; }
@@ -195,8 +180,8 @@ mark.ph { background: none; color: inherit; font-style: italic; }
   h2 { break-after: avoid; }
   .entry, .rows > div { padding-block: .4rem; gap: 1rem; grid-template-columns: 125px 1fr; }
   .site-header, .site-footer, .book-sidebar, .sidebar-toggle, .book-nav-buttons, .no-print { display: none !important; }
-  :root, :root[data-theme="dark"] {
-    color-scheme: light; --bg: #fff; --text: #000; --muted: #444; --link: #000;
+  :root {
+    --bg: #fff; --text: #000; --muted: #444; --link: #000;
     --navy: #fff; --on-navy: #000; --on-navy-2: #444;
   }
   .container { max-width: none; padding-inline: 0; }
