@@ -67,10 +67,10 @@
     <div class="entry">
       <p class="muted">May 2026 – Jul 2026</p>
       <div>
-        <h3>Software Engineering Intern, AutoMCP</h3>
+        <h3>Software Engineering Intern</h3>
         <p class="muted">Sprinklr India Pvt. Ltd.</p>
         <ul>
-          <li>Designed a causal graph engine that compiles session events into traversable dependency trees in under 5 ms, so AI agents can follow cause and effect through a user session.</li>
+          <li>Designed AutoMCP, which helps AI agents trace failures in user sessions. Its causal graph engine compiles session events into traversable dependency trees in under 5 ms.</li>
           <li>Built a Chrome extension that captures DOM mutations and network traffic and ties each async API call to the user action that triggered it.</li>
           <li>Developed two MCP servers that let AI agents trace failure paths, pinpoint culprit endpoints and replay requests safely with credential isolation.</li>
           <li>Cut LLM prompt size by 41% via semantic event deduplication, with no loss of diagnostic detail.</li>
@@ -85,9 +85,8 @@
         <h3><a href="https://github.com/Sumit32351/Chess-Engine">Chess Engine</a></h3>
         <p class="muted">C++20, CMake</p>
         <ul>
-          <li>Built a multi-threaded chess engine from scratch; measured about 1930 Elo over 600 timed, single-threaded games against Stockfish's limited-strength setting.</li>
-          <li>Built an allocation-free move generator using bitboards and position hashing, verified against published move counts on six positions.</li>
-          <li>Implemented alpha-beta search with iterative deepening, caching of evaluated positions and parallel search across threads.</li>
+          <li>Multi-threaded engine written from scratch, using bitboards, position hashing and parallel alpha-beta search.</li>
+          <li>Measured about 1930 Elo over 600 single-threaded games against limited-strength Stockfish.</li>
         </ul>
       </div>
     </div>
@@ -97,10 +96,9 @@
         <h3>C to MIPS32 Compiler</h3>
         <p class="muted">C++17, Flex, Bison, MIPS32 · GDSC, IIT Roorkee</p>
         <ul>
-          <li>Built an end-to-end compiler from C to MIPS32 assembly: lexer, parser, semantic analyzer, three-address IR and code generator, with programs running on the SPIM simulator.</li>
-          <li>Supported C plus C++ features: classes, inheritance, virtual functions, operator overloading and references.</li>
-          <li>Implemented scoped symbol tables, type checking with line-numbered errors, and an optimizer with loop unrolling, constant folding, common-subexpression elimination and dead-code elimination.</li>
-          <li>Implemented printf/scanf, file I/O and malloc in C, compiled by the compiler itself so programs need no external library; passes 141 of 141 tests with output identical to a native C compiler.</li>
+          <li>Compiles C, plus C++ features such as classes and virtual functions, to MIPS32 assembly.</li>
+          <li>Applies machine-independent optimizations such as constant folding, common-subexpression elimination, dead-code elimination and loop unrolling.</li>
+          <li>Compiled programs give the same output as a native C compiler across 140+ tests.</li>
         </ul>
       </div>
     </div>
@@ -110,7 +108,7 @@
         <h3>Public Twitter Feed Viewer</h3>
         <p class="muted">Chrome extension, JavaScript · GDSC, IIT Roorkee</p>
         <ul>
-          <li>Built a read-only X feed viewer using session token injection, with all interaction endpoints (likes, tweets, follows, DMs) disabled via interception and DOM manipulation.</li>
+          <li>Shows X feeds in read-only mode, with likes, tweets, follows and DMs disabled.</li>
         </ul>
       </div>
     </div>

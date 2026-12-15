@@ -36,9 +36,9 @@ Final-year Computer Science and Engineering undergraduate at IIT Roorkee, gradua
 \textbf{CS Fundamentals:} Data Structures, Algorithms, OS, DBMS, Computer Networks, Computer Architecture
 
 \section{Work Experience}
-\entry{Sprinklr India Pvt. Ltd.}{Software Engineering Intern, AutoMCP}{05/2026 -- 07/2026}
+\entry{Sprinklr India Pvt. Ltd.}{Software Engineering Intern}{05/2026 -- 07/2026}
 \begin{itemize}
-\item Designed a causal graph engine that compiles session events into traversable dependency trees in under 5\,ms, so AI agents can follow cause and effect through a user session.
+\item Designed AutoMCP, which helps AI agents trace failures in user sessions. Its causal graph engine compiles session events into traversable dependency trees in under 5\,ms.
 \item Built a Chrome extension that captures DOM mutations and network traffic and ties each async API call to the user action that triggered it.
 \item Developed two MCP servers that let AI agents trace failure paths, pinpoint culprit endpoints and replay requests safely with credential isolation.
 \item Cut LLM prompt size by 41\% via semantic event deduplication, with no loss of diagnostic detail.
@@ -56,8 +56,8 @@ Final-year Computer Science and Engineering undergraduate at IIT Roorkee, gradua
 \begin{itemize}
 \item Built an end-to-end compiler from C to MIPS32 assembly: lexer, parser, semantic analyzer, three-address IR and code generator, with programs running on the SPIM simulator.
 \item Supported C plus C++ features: classes, inheritance, virtual functions, operator overloading and references.
-\item Implemented scoped symbol tables, type checking with line-numbered errors, and an optimizer with loop unrolling, constant folding, common-subexpression elimination and dead-code elimination.
-\item Implemented printf/scanf, file I/O and malloc in C, compiled by the compiler itself so programs need no external library; passes 141 of 141 tests with output identical to a native C compiler.
+\item Implemented scoped symbol tables, type checking with line-numbered errors, and machine-independent optimizations: constant folding, common-subexpression elimination, dead-code elimination and loop unrolling.
+\item Implemented printf/scanf, file I/O and malloc in C, compiled by the compiler itself so programs need no external library; output matches a native C compiler across 140+ tests.
 \end{itemize}
 \vspace{2pt}
 \entry{Public Twitter Feed Viewer (GDSC, IIT Roorkee)}{Chrome Extension, JavaScript}{06/2025 -- 07/2025}
