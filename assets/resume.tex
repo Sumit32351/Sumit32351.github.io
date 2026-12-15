@@ -1,0 +1,77 @@
+% Source for resume.pdf. Rebuild with:  tectonic assets/resume.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=1.53cm,right=1.53cm,top=1.0cm,bottom=0.9cm]{geometry}
+\usepackage{enumitem,titlesec,fontawesome5,accsupp}
+\usepackage[hidelinks,pdftitle={Sumit Chadgal - Resume},pdfauthor={Sumit Chadgal}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[{\vspace{-7pt}\rule{\linewidth}{0.4pt}}]
+\titlespacing*{\section}{0pt}{8pt}{1pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\newcommand{\entry}[3]{\textbf{#1} $|$ #2 \hfill #3\par}
+% \icon{Name}{symbol}: shows the symbol, but reads as "Name:" when text is copied or scanned
+\newcommand{\icon}[2]{\BeginAccSupp{method=plain,ActualText=#1:}#2\EndAccSupp{}}
+% Codeforces logo: three bars. Scanners ignore drawn bars, so a tiny dot sits under
+% the middle one to carry the name.
+\newcommand{\cficon}{\rlap{\hspace{3.3pt}\fontsize{5}{5}\selectfont.}\rule{2pt}{5pt}\hspace{1pt}\rule{2pt}{7.5pt}\hspace{1pt}\rule{2pt}{4pt}}
+\begin{document}
+\begin{center}
+{\Huge\bfseries Sumit Chadgal}\\[8pt]
+Roorkee, India \quad$|$\quad \href{mailto:chadgalsumit541@gmail.com}{chadgalsumit541@gmail.com}\\[5pt]
+\href{https://github.com/Sumit32351}{\icon{GitHub}{\faGithub}\ Sumit32351} \quad
+\href{https://www.linkedin.com/in/sumit-chadgal-b7ab51451/}{\icon{LinkedIn}{\faLinkedin}\ sumit-chadgal} \quad
+\href{https://codeforces.com/profile/rating_rollback}{\icon{Codeforces}{\cficon}\ rating\_rollback}
+\end{center}
+
+\section{Summary}
+Final-year Computer Science and Engineering undergraduate at IIT Roorkee, graduating in 2027, with software engineering internship experience at Sprinklr. Proficient in C++, Python, data structures, algorithms and multi-threading, with experience in designing and developing a causal graph engine, a chess engine and a compiler. Seeking a Software Engineer position.
+
+\section{Education}
+\textbf{Indian Institute of Technology Roorkee} $|$ B.Tech, CSE (CGPA 8.496/10) $|$ Expected 06/2027\par
+\textbf{Sainik School Nagrota} $|$ Class XII: 96.00\% (2022), Class X: 95.40\% (2020)
+
+\section{Skills}
+\textbf{Languages:} C++ (C++20), Python, C, JavaScript, SQL\par
+\textbf{Systems \& Tools:} Multi-threading, Compilers (Flex/Bison), CMake, Git, Node.js, RESTful APIs,\newline Chrome Extensions, MCP SDK\par
+\textbf{CS Fundamentals:} Data Structures, Algorithms, OS, DBMS, Computer Networks, Computer Architecture
+
+\section{Work Experience}
+\entry{Sprinklr India Pvt. Ltd.}{Software Engineering Intern, AutoMCP}{05/2026 -- 07/2026}
+\begin{itemize}
+\item Designed a causal graph engine that compiles session events into traversable dependency trees in under 5\,ms, so AI agents can follow cause and effect through a user session.
+\item Built a Chrome extension that captures DOM mutations and network traffic and ties each async API call to the user action that triggered it.
+\item Developed two MCP servers that let AI agents trace failure paths, pinpoint culprit endpoints and replay requests safely with credential isolation.
+\item Cut LLM prompt size by 41\% via semantic event deduplication, with no loss of diagnostic detail.
+\end{itemize}
+
+\section{Projects}
+\entry{Chess Engine}{C++20, CMake $|$ \href{https://github.com/Sumit32351/Chess-Engine}{GitHub}}{06/2026 -- Present}
+\begin{itemize}
+\item Built a multi-threaded chess engine from scratch; measured about 1930 Elo over 600 timed, single-threaded games against Stockfish's limited-strength setting.
+\item Built an allocation-free move generator using bitboards and position hashing, verified against published move counts on six positions.
+\item Implemented alpha-beta search with iterative deepening, caching of evaluated positions and parallel search across threads.
+\end{itemize}
+\vspace{2pt}
+\entry{C to MIPS32 Compiler (GDSC, IIT Roorkee)}{C++17, Flex, Bison, MIPS32}{08/2025 -- 11/2025}
+\begin{itemize}
+\item Built an end-to-end compiler from C to MIPS32 assembly: lexer, parser, semantic analyzer, three-address IR and code generator, with programs running on the SPIM simulator.
+\item Supported C plus C++ features: classes, inheritance, virtual functions, operator overloading and references.
+\item Implemented scoped symbol tables, type checking with line-numbered errors, and an optimizer with loop unrolling, constant folding, common-subexpression elimination and dead-code elimination.
+\item Implemented printf/scanf, file I/O and malloc in C, compiled by the compiler itself so programs need no external library; passes 141 of 141 tests with output identical to a native C compiler.
+\end{itemize}
+\vspace{2pt}
+\entry{Public Twitter Feed Viewer (GDSC, IIT Roorkee)}{Chrome Extension, JavaScript}{06/2025 -- 07/2025}
+\begin{itemize}
+\item Built a read-only X feed viewer using session token injection, with all interaction endpoints (likes, tweets, follows, DMs) disabled via interception and DOM manipulation.
+\end{itemize}
+
+\section{Publication}
+A. Swaraj, H. Goyal, \textbf{S. Chadgal}, S. K. Garg, ``StackPlagger: A System for Identifying AI-Code Plagiarism on Stack Overflow,'' \textit{IEEE Conference Proceedings}, 2025.
+
+\section{Achievements}
+\begin{itemize}
+\item \textbf{ICPC 2025 India Prelims:} rank 636 of about 2,900 teams.
+\item \textbf{CodeChef:} max rating 1720; rank 259 in Starters 250. \textbf{Codeforces:} max rating 1587; best rank 304 (Round 1017, Div.~4).
+\item \textbf{JEE Advanced 2023:} AIR 4083 of about 180,000; \textbf{JEE Main 2023:} 99.73 percentile.
+\end{itemize}
+\end{document}

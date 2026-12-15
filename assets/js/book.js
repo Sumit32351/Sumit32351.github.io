@@ -104,24 +104,17 @@
     return a;
   }
 
-  /* ---- Mobile sidebar drawer ---- */
+  /* ---- Contents toggle (small screens) ---- */
   var toggle = document.querySelector(".sidebar-toggle");
   var sidebar = document.getElementById("book-sidebar");
   if (toggle && sidebar) {
-    var backdrop = document.createElement("div");
-    backdrop.className = "book-backdrop";
-    document.body.appendChild(backdrop);
-    function setOpen(open) {
-      sidebar.classList.toggle("open", open);
-      backdrop.classList.toggle("show", open);
+    toggle.addEventListener("click", function () {
+      var open = sidebar.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
-    }
-    toggle.addEventListener("click", function () { setOpen(!sidebar.classList.contains("open")); });
-    backdrop.addEventListener("click", function () { setOpen(false); });
-    sidebar.addEventListener("click", function (e) { if (e.target.tagName === "A") setOpen(false); });
+    });
   }
 
-  /* ---- Set book title in the top bar ---- */
+  /* ---- Set book title above the chapter list ---- */
   var titleEl = document.querySelector("[data-book-title]");
   if (titleEl && BOOK.title) titleEl.textContent = BOOK.title;
 })();

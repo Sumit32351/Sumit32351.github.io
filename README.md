@@ -1,6 +1,6 @@
 # Sumit Chadgal — Personal Website
 
-A fast, dependency-free personal site: a **portfolio/CV** where each project comes with its own
+A fast, dependency-free personal site: a **portfolio/CV** where a project can have its own
 in-depth **knowledge book** (an mdBook-style documentation section covering the design, concepts,
 and lessons behind it). Built with plain HTML, CSS, and JS — no build step — and deployed on
 GitHub Pages.
@@ -11,11 +11,11 @@ GitHub Pages.
 
 ```
 index.html          Home / landing
-projects.html       Portfolio grid — each project links to its knowledge book
+projects.html       Project list, with room to link each one's knowledge book
 resume.html         Experience, skills, education + PDF download
 404.html            Custom not-found page
 projects/
-  example-project/  A project's knowledge book (mdBook-style)
+  example-project/  Template knowledge book (mdBook-style), not linked
     toc.js          Chapter list (drives the sidebar + prev/next order)
     index.html      Introduction
     design.html     Design chapter
@@ -23,23 +23,24 @@ projects/
     learnings.html  What I learned
 assets/
   css/style.css     All styling + light/dark theming (CSS variables)
-  js/main.js        Theme toggle + mobile nav (main site pages)
+  js/main.js        Theme toggle + footer year (all pages)
   js/book.js        Renders a book's sidebar, active page, prev/next, arrow-key nav
   img/              Images and favicon.svg
-  resume.pdf        (add your own) downloadable CV
+  resume.pdf        Downloadable one-page CV
+  resume.tex        LaTeX source for resume.pdf
 ```
 
 ## Editing content
 
-Everything marked with *italic grey placeholder text* (`<mark class="ph">` in the HTML) is meant to
-be replaced with your real content. Search the project for `class="ph"` to find them all. Key things
-to fill in:
+- **Intro, focus areas, skills** — `index.html`.
+- **Projects** — `projects.html`, one box per project.
+- **Resume** — `resume.html` is the web version. The "Download PDF" button serves
+  `assets/resume.pdf`, built from `assets/resume.tex` with `tectonic assets/resume.tex`.
+  Update both when something changes.
+- **Profile links** — the footer of each page, and the top of `index.html` and `resume.html`.
 
-- **Bio / role** — `index.html` hero and `resume.html` summary.
-- **Social links** — the footer (email, GitHub, LinkedIn). Update the `href`s; they currently point
-  at placeholders (`github.com/Sumit32351`, an empty LinkedIn URL).
-- **Projects** — `projects.html` cards, and each project's book under `projects/<slug>/`.
-- **Resume** — `resume.html`, and drop a `resume.pdf` into `assets/` for the download button.
+`projects/example-project/` is a template for write-ups and isn't linked from the site. Text in
+*italics* there (`<mark class="ph">` in the HTML) is meant to be replaced.
 
 ## Adding a project (with its knowledge book)
 
@@ -48,7 +49,7 @@ to fill in:
    become indented sub-sections in the sidebar.
 3. Create/rename the chapter `.html` files to match the `href`s in `toc.js`. The sidebar and the
    Previous/Next buttons are generated automatically by `book.js` — you don't hand-maintain them.
-4. On `projects.html`, point that project's card at `projects/your-slug/index.html`.
+4. On `projects.html`, add a link to `projects/your-slug/index.html` in that project's box.
 
 Inside a book you can navigate with the sidebar, the Prev/Next buttons, or the ← → arrow keys.
 
